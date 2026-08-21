@@ -61,9 +61,50 @@ Data <- read.csv(
   stringsAsFactors = FALSE
 )
 
-
 # ------------------------------------------------------------
-# 5. Define measured confounders
+# 5.  Define measured confounders
+# ------------------------------------------------------------
+
+required_vars <- c(
+  "Stunt",
+  "Wast",
+  "A_CMD",
+  "P_CMD",
+  "IPV",
+  "FI",
+  "SS",
+  "LTE",
+  "HS",
+  "M_NUTR",
+  "ANC_Fup",
+  "Pregint",
+  "Income",
+  "Moccup",
+  "Meduc",
+  "Marital",
+  "M_age"
+)
+
+missing_vars <- setdiff(
+  required_vars,
+  names(Data)
+)
+
+if (length(missing_vars) > 0) {
+
+  stop(
+    paste(
+      "The following required variables are missing from the dataset:",
+      paste(missing_vars, collapse = ", ")
+    )
+  )
+}
+
+cat(
+  "Variable validation successful: all required variables are present.\n"
+)
+# ------------------------------------------------------------
+# 6. Define measured confounders
 # ------------------------------------------------------------
 
 W <- subset(
