@@ -103,8 +103,8 @@ if (length(missing_vars) > 0) {
 cat(
   "Variable validation successful: all required variables are present.\n"
 )
-# ------------------------------------------------------------
-# 6.  Define Super Learner libraries
+#  ------------------------------------------------------------
+# 6. Define measured confounders
 # ------------------------------------------------------------
 
 W <- subset(
@@ -128,7 +128,7 @@ W <- subset(
 
 
 # ------------------------------------------------------------
-# 7. Define reusable TMLE function
+# 7. Define Super Learner libraries
 # ------------------------------------------------------------
 
 # Candidate algorithms for the outcome regression (Q)
@@ -151,7 +151,7 @@ SL_lib_g <- c(
 
 
 # ------------------------------------------------------------
-# 8. ANALYSIS 1
+# 8. Define reusable TMLE function
 # ------------------------------------------------------------
 
 run_tmle <- function(
@@ -268,7 +268,7 @@ run_tmle <- function(
 
 
 # ============================================================
-# 9. ANALYSIS 2
+# 9. ANALYSIS 1
 # Antenatal CMD -> Infant Stunting
 # ============================================================
 
@@ -282,7 +282,7 @@ result_anc_stunting <- run_tmle(
 
 
 # ============================================================
-# 10. ANALYSIS 3
+# 10. ANALYSIS 2
 # Antenatal CMD -> Infant Wasting
 # ============================================================
 
@@ -296,7 +296,7 @@ result_anc_wasting <- run_tmle(
 
 
 # ============================================================
-# 11. ANALYSIS 4
+# 11. ANALYSIS 3
 # Postnatal CMD -> Infant Stunting
 # ============================================================
 
@@ -310,7 +310,7 @@ result_pnc_stunting <- run_tmle(
 
 
 # ============================================================
-# 12. ANALYSIS 5
+# 12. ANALYSIS 4
 # Postnatal CMD -> Infant Wasting
 # ============================================================
 
