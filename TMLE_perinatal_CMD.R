@@ -62,7 +62,7 @@ Data <- read.csv(
 )
 
 # ------------------------------------------------------------
-# 5.  Define measured confounders
+# 5. Validate required variables
 # ------------------------------------------------------------
 
 required_vars <- c(
@@ -104,7 +104,7 @@ cat(
   "Variable validation successful: all required variables are present.\n"
 )
 # ------------------------------------------------------------
-# 6. Define measured confounders
+# 6.  Define Super Learner libraries
 # ------------------------------------------------------------
 
 W <- subset(
@@ -128,7 +128,7 @@ W <- subset(
 
 
 # ------------------------------------------------------------
-# 6. Define Super Learner libraries
+# 7. Define reusable TMLE function
 # ------------------------------------------------------------
 
 # Candidate algorithms for the outcome regression (Q)
@@ -151,7 +151,7 @@ SL_lib_g <- c(
 
 
 # ------------------------------------------------------------
-# 7. Define reusable TMLE function
+# 8. ANALYSIS 1
 # ------------------------------------------------------------
 
 run_tmle <- function(
@@ -268,7 +268,7 @@ run_tmle <- function(
 
 
 # ============================================================
-# 8. ANALYSIS 1
+# 9. ANALYSIS 2
 # Antenatal CMD -> Infant Stunting
 # ============================================================
 
@@ -282,7 +282,7 @@ result_anc_stunting <- run_tmle(
 
 
 # ============================================================
-# 9. ANALYSIS 2
+# 10. ANALYSIS 3
 # Antenatal CMD -> Infant Wasting
 # ============================================================
 
@@ -296,7 +296,7 @@ result_anc_wasting <- run_tmle(
 
 
 # ============================================================
-# 10. ANALYSIS 3
+# 11. ANALYSIS 4
 # Postnatal CMD -> Infant Stunting
 # ============================================================
 
@@ -310,7 +310,7 @@ result_pnc_stunting <- run_tmle(
 
 
 # ============================================================
-# 11. ANALYSIS 4
+# 12. ANALYSIS 5
 # Postnatal CMD -> Infant Wasting
 # ============================================================
 
@@ -324,7 +324,7 @@ result_pnc_wasting <- run_tmle(
 
 
 # ============================================================
-# 12. Combine and display all results
+# 13. Combine and display all results
 # ============================================================
 
 results <- rbind(
